@@ -1,0 +1,634 @@
+:root {
+  --page-width: 1122px;
+  --page-height: 1588px;
+  --blue: #1768e5;
+  --navy: #173a86;
+  --ink: #171717;
+  --muted: #5f6672;
+  --line: #2f7df0;
+  --soft-blue: #eef6ff;
+  --soft-pink: #fff1f3;
+  --soft-gray: #f3f4f6;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "EB Garamond Local";
+  font-style: normal;
+  font-weight: 400;
+  src: url("assets/fonts/eb-garamond-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "EB Garamond Local";
+  font-style: normal;
+  font-weight: 600;
+  src: url("assets/fonts/eb-garamond-semibold.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "EB Garamond Local";
+  font-style: normal;
+  font-weight: 700;
+  src: url("assets/fonts/eb-garamond-bold.woff2") format("woff2");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #edf1f6;
+  color: var(--ink);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 16px;
+}
+
+.toolbar button,
+.toolbar a {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  color: #172033;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  text-decoration: none;
+}
+
+.resume-book {
+  margin: 0 auto 36px;
+  width: var(--page-width);
+}
+
+.resume-page {
+  background: #fff;
+  box-shadow: 0 16px 50px rgba(15, 23, 42, 0.14);
+  height: var(--page-height);
+  margin-bottom: 24px;
+  overflow: hidden;
+  padding: 42px 54px 42px;
+  width: var(--page-width);
+}
+
+.profile-header {
+  display: flex;
+  gap: 18px;
+  align-items: flex-end;
+  margin-bottom: 28px;
+  padding-bottom: 4px;
+}
+
+.profile-header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* v=61 · 照片往左移（margin-right 18 → 60，明显离右边远一些） */
+.profile-photo {
+  width: 130px;
+  height: 170px;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 1px solid #e1e8f1;
+  flex-shrink: 0;
+  margin-top: 6px;
+  margin-right: 60px;
+}
+
+.profile-header h1 {
+  font-family: "PingFang SC", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin: 0 0 8px;
+}
+
+.profile-header p {
+  margin: 3px 0;
+}
+
+.contact-row {
+  font-size: 19px;
+}
+
+.headline,
+.identity-row {
+  font-weight: 800;
+}
+
+/* v=48 · headline 字号 20→21（顶部整块统一再 +1） */
+.headline {
+  font-size: 21px;
+}
+
+.education-row {
+  font-size: 19px;
+}
+
+.resume-section h2 {
+  border-bottom: 2px solid var(--line);
+  color: var(--blue);
+  font-family: "PingFang SC", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 10px 0 7px;
+  padding-bottom: 4px;
+}
+
+.section-lead {
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 17.5px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+.feature-project h3,
+.project-block h3 {
+  color: var(--navy);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 4px;
+}
+
+.feature-project h3 {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+.feature-project h3 span {
+  color: #ed9d00;
+  font-size: 14px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 21px;
+}
+
+li {
+  margin: 3px 0;
+  padding-left: 1px;
+}
+
+li::marker {
+  color: #111;
+}
+
+/* v=58 · 正文 strong 强制加粗 + text-stroke 增粗（中文合成 bold 在 Win 上偏淡） */
+li strong,
+.project-block strong,
+.feature-project strong,
+.section-card strong,
+.section-lead strong,
+.education-row strong,
+.contact-row strong {
+  font-weight: 700;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
+.role-card {
+  margin-top: 14px;
+}
+
+/* v=59 · role-heading 改为单行格式：公司名｜岗位｜日期 一条连贯信息（之前是三列 grid，岗位+日期漂在右边看着分散） */
+.role-heading {
+  align-items: center;
+  background: var(--soft-gray);
+  border-radius: 6px;
+  display: flex;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 18px;
+  gap: 9px;
+  line-height: 1.2;
+  min-height: 32px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+
+.role-card-bytedance .role-heading {
+  background: linear-gradient(90deg, #edf3ff 0%, #f2fcfd 100%);
+  border-left: 5px solid #3c8cff;
+}
+
+.role-card-tencent .role-heading {
+  background: #dde2eb;
+  border-left: 4px solid #152d4d;
+  border-top: 1px solid #e3e7ec;
+  border-right: 1px solid #e3e7ec;
+  border-bottom: 1px solid #e3e7ec;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #1a1d24;
+}
+
+.role-card-tencent .role-heading strong,
+.role-card-tencent .role-heading span {
+  color: #1a1d24;
+}
+
+.role-card-bilibili .role-heading {
+  background: #dde2eb;
+  border-left: 4px solid #3a4458;
+  border-top: 1px solid #e3e7ec;
+  border-right: 1px solid #e3e7ec;
+  border-bottom: 1px solid #e3e7ec;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #1a1d24;
+}
+
+.role-card-bilibili .role-heading strong,
+.role-card-bilibili .role-heading span {
+  color: #1a1d24;
+}
+
+.role-card-kuaishou .role-heading {
+  background: #dde2eb;
+  border-left: 4px solid #252f3d;
+  border-top: 1px solid #e3e7ec;
+  border-right: 1px solid #e3e7ec;
+  border-bottom: 1px solid #e3e7ec;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #1a1d24;
+}
+
+.role-card-kuaishou .role-heading strong,
+.role-card-kuaishou .role-heading span {
+  color: #1a1d24;
+}
+
+.role-card-valorant .role-heading {
+  background: #dde2eb;
+  border-left: 4px solid #4a5568;
+  border-top: 1px solid #e3e7ec;
+  border-right: 1px solid #e3e7ec;
+  border-bottom: 1px solid #e3e7ec;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #1a1d24;
+}
+
+.role-card-valorant .role-heading strong,
+.role-card-valorant .role-heading span {
+  color: #1a1d24;
+}
+
+.role-heading img {
+  height: 28px;
+  object-fit: contain;
+  width: 28px;
+}
+
+.logo-chip {
+  align-items: center;
+  background: transparent;
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.logo-chip img {
+  height: 34px;
+  width: 34px;
+}
+
+.role-card-bytedance .logo-chip img {
+  height: 35px;
+  width: 40px;
+}
+
+/* Tencent QQ penguin PNG is 3:2 landscape with wide transparent margins on both sides;
+   force a square box + object-fit:cover so the centered penguin crops to a prominent chip. */
+.role-card-tencent .logo-chip img {
+  height: 64px;
+  width: auto;
+}
+
+.role-card-bilibili .logo-chip img {
+  height: 28px;
+  width: auto;
+}
+
+.role-card-kuaishou .logo-chip img,
+.role-card-valorant .logo-chip img {
+  height: 39px;
+  width: 39px;
+}
+
+/* 双尾彗星 logo 是横向构图（171x130 内容），默认 .role-heading img 28x28 contain 会把它压矮；
+   这里强制高度对齐企鹅 28px、宽度按横向比例自适应，视觉上和企鹅一样大 */
+.role-card-kuaishou .role-heading img {
+  height: 28px;
+  width: auto;
+}
+
+.role-heading strong {
+  font-weight: 600;
+}
+
+.role-heading span:last-child {
+  color: #303744;
+  font-weight: 600;
+}
+
+.role-summary {
+  background: #ffffff;
+  border: 1px solid #e3e7ec;
+  border-left: 3px solid #1f2937;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #5b6370;
+  font-size: 0.84em;
+  line-height: 1.5;
+  margin: 10px 0 12px;
+  padding: 6px 12px;
+}
+
+/* callout 背景卡：浅灰底 + 4px 深蓝左条 + 加粗正文 + 圆角 + 微阴影，用于突出 section 级总结 */
+.callout {
+  background: #f4f7fb;
+  border: 1px solid #e1e8f1;
+  border-left: 4px solid #173a86;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+  color: #2c3a52;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+}
+
+/* section-card 背景容器：浅灰底 + 4px 深蓝左条，用于把一组 project-block 包成一块。不设 font-size/weight，让内部文字保持原样。 */
+.section-card {
+  background: #f4f7fb;
+  border: 1px solid #e1e8f1;
+  border-left: 4px solid #173a86;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+  padding: 12px 16px 14px;
+  margin: 0;
+}
+
+/* section-card 内的第一个 project-block ��距归零（容器已自带 padding-top） */
+.section-card > .project-block:first-child {
+  margin-top: 0;
+}
+
+/* section-card 内的最后一个 project-block 底距归零（容器已自带 padding-bottom） */
+.section-card > .project-block:last-child {
+  margin-bottom: 0;
+}
+
+/* 第二页背景卡内 block 间距收紧，给底部留白腾空间 */
+.section-card .project-block + .project-block {
+  margin-top: 6px;
+}
+
+.role-card-tencent .role-summary {
+  border-left-color: #152d4d;
+}
+
+.role-card-kuaishou .role-summary {
+  border-left-color: #252f3d;
+}
+
+.role-card-bilibili .role-summary {
+  border-left-color: #3a4458;
+}
+
+.role-card-valorant .role-summary {
+  border-left-color: #4a5568;
+}
+
+.role-card-idea .role-heading {
+  background: #dde2eb;
+  border-left: 4px solid #5a6578;
+  border-top: 1px solid #e3e7ec;
+  border-right: 1px solid #e3e7ec;
+  border-bottom: 1px solid #e3e7ec;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #1a1d24;
+  /* Lenovo 红方块是横向构图（约 3.45:1），让 logo 列自适应宽度 */
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.role-card-idea .role-heading strong,
+.role-card-idea .role-heading span {
+  color: #1a1d24;
+}
+
+/* Lenovo logo：横向构图 3.45:1，克制尺寸到 24px 高让红方块不抢标题焦点，宽度按比例自适应 */
+.role-card-idea .logo-chip {
+  background: transparent;
+  height: 24px;
+  padding-right: 6px;
+  width: auto;
+}
+
+.role-card-idea .logo-chip img {
+  height: 24px;
+  width: auto;
+}
+
+.role-card-idea .role-summary {
+  border-left-color: #5a6578;
+}
+
+.role-card-idea .brand-mark {
+  background: #5a6578;
+}
+
+.role-card-gongyi .role-heading {
+  background: #dde2eb;
+  border-left: 4px solid #6a7588;
+  border-top: 1px solid #e3e7ec;
+  border-right: 1px solid #e3e7ec;
+  border-bottom: 1px solid #e3e7ec;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #1a1d24;
+}
+
+.role-card-gongyi .role-heading strong,
+.role-card-gongyi .role-heading span {
+  color: #1a1d24;
+}
+
+.role-card-gongyi .role-summary {
+  border-left-color: #6a7588;
+}
+
+/* 毕业后公益 logo：跟无畏契约一致，正方形 36×36 框 + object-fit:contain 让横向图居中缩放 */
+.role-card-gongyi .logo-chip {
+  background: transparent;
+  height: 36px;
+  width: 36px;
+}
+
+.role-card-gongyi .logo-chip img {
+  height: 36px;
+  width: 36px;
+  object-fit: contain;
+}
+
+.brand-mark {
+  align-items: center;
+  background: var(--blue);
+  border-radius: 7px;
+  color: #fff;
+  display: flex;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+/* （已移除 .brand-mark-tencent 规则，改用真实的 QQ 企鹅 PNG 图片，由 .logo-chip 默认样式接管） */
+
+.project-block {
+  margin-top: 9px;
+}
+
+.project-block + .project-block {
+  margin-top: 12px;
+}
+
+.project-block ul {
+  padding-left: 24px;
+  list-style: disc outside;
+  margin-top: 4px;
+}
+
+.project-block ul li::marker {
+  color: #1a1d24;
+  font-size: 0.85em;
+}
+
+.page-two-section {
+  margin-top: 0;
+}
+
+.compact-section {
+  margin-top: 8px;
+}
+
+.compact-section .section-lead {
+  margin-bottom: 8px;
+}
+
+.standalone-project {
+  margin-top: 9px;
+}
+
+.standalone-project h3 a {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.closing-list {
+  padding-left: 21px;
+}
+
+.closing-list li {
+  margin: 5px 0;
+}
+
+.placeholder {
+  color: #b0b6c0;
+  font-style: italic;
+}
+
+.demo-note {
+  border-top: 1px dashed #bdc5d1;
+  color: var(--muted);
+  font-family: "PingFang SC", sans-serif;
+  font-size: 11px;
+  margin: 16px 0 0;
+  padding-top: 7px;
+  text-align: center;
+}
+
+@media (max-width: 1120px) {
+  .resume-book {
+    width: calc(100vw - 24px);
+  }
+
+  .resume-page {
+    height: auto;
+    min-height: 0;
+    padding: 28px 26px;
+    width: 100%;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0;
+    size: 1122px 1588px;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .resume-book {
+    margin: 0;
+  }
+
+  .resume-page {
+    break-after: page;
+    box-shadow: none;
+    margin: 0;
+    page-break-after: always;
+  }
+
+  .resume-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
